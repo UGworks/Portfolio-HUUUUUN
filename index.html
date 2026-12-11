@@ -26,19 +26,28 @@
     <meta name="twitter:title" content="이성훈 | Portfolio & CV" />
     <meta name="twitter:description" content="영상·시각디자인 리드. TVCF·IR·모션 콘텐츠 포트폴리오" />
     <meta name="twitter:image" content="https://ugworks.github.io/Portfolio-HUUUUUN/og-image-v2.png" />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GK9DRZDE7"></script>
+    <!-- GA4: 배포 주소(ugworks.github.io)에서만 켠다. 로컬 개발 서버(127.0.0.1, localhost) 접속은 수집하지 않는다.
+         자동화 브라우저(navigator.webdriver)·헤드리스·크롤러 UA도 제외해 메일 보안 링크 검사 같은 봇 방문을 줄인다.
+         window.gtag가 없으면 src/analytics.ts의 모든 추적 함수도 아무것도 보내지 않는다. -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-0GK9DRZDE7', {
-        send_page_view: true,
-        anonymize_ip: true
-      });
+      var gaIsBot = navigator.webdriver === true || /HeadlessChrome|bot|crawl|spider|slurp|Lighthouse|PhantomJS/i.test(navigator.userAgent);
+      if (location.hostname === 'ugworks.github.io' && !gaIsBot) {
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-0GK9DRZDE7';
+        document.head.appendChild(gaScript);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        gtag('config', 'G-0GK9DRZDE7', {
+          send_page_view: true,
+          anonymize_ip: true
+        });
+      }
     </script>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <title>Seonghun.Lee | Portfolio</title>
-    <script type="module" crossorigin src="/Portfolio-HUUUUUN/assets/index-WDlNXrh7.js"></script>
+    <script type="module" crossorigin src="/Portfolio-HUUUUUN/assets/index-B55BJOBM.js"></script>
     <link rel="stylesheet" crossorigin href="/Portfolio-HUUUUUN/assets/index-CZGhjn9f.css">
   </head>
   <body>
